@@ -42,6 +42,7 @@ jobs:
 
       # Godot 4.7.2 的 shouldAutorotate 在固定方向下返回 NO，导致 screen_set_orientation 失效。
       # constructor 太早（GDTViewController 可能尚未注册），改用 +load category 在类注册时打补丁。
+      # 必须用 >> 追加，保留 dummy.cpp 里 Godot 生成的插件初始化函数定义。
       - name: Patch iOS orientation (force shouldAutorotate via +load category)
         run: |
           set -euo pipefail
@@ -60,7 +61,8 @@ jobs:
           s = s.replace("dummy.cpp", "dummy.mm")
           open(p, "w", encoding="utf-8").write(s)
           PBX_PATCH
-          cat > "${DUMMY%.cpp}.mm" <<'OBJC_PATCH'
+          cat >> "${DUMMY%.cpp}.mm" <<'OBJC_PATCH'
+
           #import <objc/runtime.h>
           #import <UIKit/UIKit.h>
 
