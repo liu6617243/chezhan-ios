@@ -40,10 +40,10 @@ jobs:
           test -d build/ios_xcode/chezhan.xcodeproj || { echo "::error::Xcode project not found after export"; exit 1; }
           echo "Xcode project exported OK"
 
-      # FIX-V2: +load patch shouldAutorotate=YES；swizzle propagateUIPreferencesToRootViewController，
-      # 在 Godot 每次方向切换后主动补发 requestGeometryUpdateWithPreferences；
-      # 弹窗显示 MASK/CALLS/ERR 用于验证旋转链路。必须用 >> 追加保留 Godot 插件符号。
-      - name: Patch iOS orientation with FIX-V2
+      # FIX-V3: MASK=26=UIHostingController 默认 AllButUpsideDown，说明 Godot 注入没生效。
+      # 取 GDTViewController 的真实 mask，强灌给 rootVC 与 AppDelegate 两条查询路径，
+      # 再用该 mask 发 requestGeometryUpdate。弹窗显示 VMASK/RMASK/VAUTO/RAUTO 验证。
+      - name: Patch iOS orientation with FIX-V3
         run: |
           set -euo pipefail
           cd build/ios_xcode
@@ -70,32 +70,38 @@ jobs:
           @end
 
           static BOOL godot_force_autorotate(id self, SEL _cmd) { return YES; }
-
+          static UIInterfaceOrientationMask gGodotMask = 0;
           static NSInteger gFixCalls = 0;
-          static UIInterfaceOrientationMask gFixMask = 0;
           static NSString *gFixErr = @"NONE";
+
+          static UIInterfaceOrientationMask godot_fixed_mask(id self, SEL _cmd) {
+              return gGodotMask ? gGodotMask : UIInterfaceOrientationMaskAllButUpsideDown;
+          }
+          static UIInterfaceOrientationMask godot_app_mask(id self, SEL _cmd, UIApplication *app, UIWindow *win) {
+              return gGodotMask ? gGodotMask : UIInterfaceOrientationMaskAllButUpsideDown;
+          }
 
           static void godot_fix_refresh(UIViewController *vc) {
               UIWindow *win = vc.view.window;
               if (!win) return;
               UIViewController *root = win.rootViewController ?: vc;
+              UIInterfaceOrientationMask godotMask = [vc supportedInterfaceOrientations];
+              gGodotMask = godotMask;
               if (root != vc) {
-                  SEL sels[] = { @selector(shouldAutorotate), @selector(supportedInterfaceOrientations) };
-                  for (SEL sel : sels) {
-                      Method m = class_getInstanceMethod([GDTViewController class], sel);
-                      if (!m) continue;
-                      if (!class_addMethod([root class], sel, method_getImplementation(m), method_getTypeEncoding(m))) {
-                          method_setImplementation(class_getInstanceMethod([root class], sel), method_getImplementation(m));
-                      }
-                  }
+                  Method sm = class_getInstanceMethod([GDTViewController class], @selector(shouldAutorotate));
+                  if (sm) class_replaceMethod([root class], @selector(shouldAutorotate), method_getImplementation(sm), method_getTypeEncoding(sm));
+                  Method mm = class_getInstanceMethod([GDTViewController class], @selector(supportedInterfaceOrientations));
+                  if (mm) class_replaceMethod([root class], @selector(supportedInterfaceOrientations), (IMP)godot_fixed_mask, method_getTypeEncoding(mm));
+              }
+              id delegate = [UIApplication sharedApplication].delegate;
+              if (delegate) {
+                  class_replaceMethod([delegate class], @selector(application:supportedInterfaceOrientationsForWindow:), (IMP)godot_app_mask, "Q@:@@");
               }
               if (@available(iOS 16.0, *)) {
                   UIWindowScene *scene = win.windowScene;
                   if (!scene) return;
-                  UIInterfaceOrientationMask mask = [root supportedInterfaceOrientations];
-                  gFixMask = mask;
                   gFixCalls++;
-                  UIWindowSceneGeometryPreferencesIOS *prefs = [[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:mask];
+                  UIWindowSceneGeometryPreferencesIOS *prefs = [[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:godotMask];
                   [scene requestGeometryUpdateWithPreferences:prefs errorHandler:^(NSError *error) {
                       gFixErr = error ? error.localizedDescription : @"OK";
                   }];
@@ -140,7 +146,10 @@ jobs:
                               UIViewController *vc = (UIViewController *)self;
                               UIWindow *win = vc.view.window;
                               UIViewController *root = win.rootViewController;
-                              NSString *msg = [NSString stringWithFormat:@"PATCH=FIX-V2\nWIN=%@\nROOT=%@\nSCENE=%@\nAUTO=%@\nMASK=%lu\nCALLS=%ld\nERR=%@", win ? @"YES" : @"NO", NSStringFromClass([root class]), win.windowScene ? @"YES" : @"NO", [vc shouldAutorotate] ? @"YES" : @"NO", (unsigned long)gFixMask, (long)gFixCalls, gFixErr];
+                              UIInterfaceOrientationMask vm = [vc supportedInterfaceOrientations];
+                              UIInterfaceOrientationMask rm = root ? [root supportedInterfaceOrientations] : 0;
+                              BOOL ra = root ? [root shouldAutorotate] : NO;
+                              NSString *msg = [NSString stringWithFormat:@"PATCH=FIX-V3\nWIN=%@\nSCENE=%@\nVMASK=%lu\nRMASK=%lu\nVAUTO=%@\nRAUTO=%@\nCALLS=%ld\nERR=%@", win ? @"YES" : @"NO", win.windowScene ? @"YES" : @"NO", (unsigned long)vm, (unsigned long)rm, [vc shouldAutorotate] ? @"YES" : @"NO", ra ? @"YES" : @"NO", (long)gFixCalls, gFixErr];
                               UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Orientation Diag" message:msg preferredStyle:UIAlertControllerStyleAlert];
                               [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
                               [root presentViewController:alert animated:YES completion:nil];
@@ -152,7 +161,7 @@ jobs:
           }
           @end
           OBJC_PATCH
-          echo "FIX-V2 patch installed"
+          echo "FIX-V3 patch installed"
 
       - name: Build unsigned IPA with xcodebuild
         run: |
