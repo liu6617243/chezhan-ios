@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://c2tsjrfnop8n7"]
+
+[ext_resource type="Script" path="res://scripts/站台门故障处置/platform_door.gd" id="1_platform_door"]
+[ext_resource type="Texture2D" path="res://assets/站台门故障/FIX_fault.jpg" id="4_gn0nk"]
+[ext_resource type="Texture2D" path="res://assets/站台门故障/ASD_fault.png" id="5_asd"]
+[ext_resource type="Texture2D" path="res://assets/站台门故障/LCB_KEY_fault.png" id="6_lcb_key"]
+[ext_resource type="Texture2D" path="res://assets/站台门故障/LCB_pan_fault.png" id="7_lcb_pan"]
+[ext_resource type="Texture2D" path="res://assets/站台门故障/T_KEY_fault.png" id="9_t_key"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yellow"]
+bg_color = Color(1, 0.8, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="PlatformDoor" type="Control" unique_id=1212540299]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_platform_door")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1869093446]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="Title" type="Label" parent="." unique_id=872772147]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "注意：站台门故障为随机无法打开或无法关闭，处置成功后由操作者手动点击“处置完毕”按钮结束训练。"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="FIX" type="TextureRect" parent="." unique_id=984136348]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 190.0
+offset_right = 1200.0
+offset_bottom = 590.0
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_gn0nk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="YellowLight" type="Panel" parent="FIX" unique_id=1418204346]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 83.0
+offset_right = 318.0
+offset_bottom = 103.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yellow")
+
+[node name="ASD" type="TextureRect" parent="FIX" unique_id=1863654948]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -127.0
+offset_top = -91.0
+offset_right = 3.0
+offset_bottom = 89.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_asd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ASD2" type="TextureRect" parent="FIX" unique_id=413571892]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -91.0
+offset_right = 128.0
+offset_bottom = 89.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_asd")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="LCB_pan" type="TextureRect" parent="." unique_id=1256160631]
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 110.0
+offset_right = 1230.0
+offset_bottom = 290.0
+texture = ExtResource("7_lcb_pan")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LCB_KEY" type="TextureRect" parent="LCB_pan" unique_id=1256160633]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -175.0
+offset_right = 175.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -2.6179938
+pivot_offset = Vector2(175, 175)
+texture = ExtResource("6_lcb_key")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LCB_KEY_Button" type="Button" parent="LCB_pan/LCB_KEY" unique_id=1256160634]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="BackButton" type="Button" parent="." unique_id=1256160629]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 24
+text = "返回"
+
+[node name="GuidePassengersButton" type="Button" parent="." unique_id=1256160640]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 300.0
+offset_right = 460.0
+offset_bottom = 380.0
+theme_override_font_sizes/font_size = 24
+text = "引导乘客上下车"
+
+[node name="EndTrainingButton" type="Button" parent="." unique_id=1256160641]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 500.0
+offset_right = 460.0
+offset_bottom = 580.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "处置完毕"
+
+[node name="T_KEY_Module" type="Panel" parent="." unique_id=1256160637]
+layout_mode = 0
+offset_left = 1300.0
+offset_top = 90.0
+offset_right = 1500.0
+offset_bottom = 290.0
+
+[node name="TitleLabel" type="Label" parent="T_KEY_Module" unique_id=1256160639]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 10.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 18
+text = "🔑 钥匙为拖动使用"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T_KEY" type="TextureRect" parent="T_KEY_Module" unique_id=1256160638]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 60.0
+offset_right = 155.0
+offset_bottom = 160.0
+texture = ExtResource("9_t_key")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="LCB_pan/LCB_KEY/LCB_KEY_Button" to="." method="_on_lcb_key_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="GuidePassengersButton" to="." method="_on_guide_passengers_pressed"]
+[connection signal="pressed" from="EndTrainingButton" to="." method="_on_end_training_pressed"]

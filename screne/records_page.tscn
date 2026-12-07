@@ -1,0 +1,426 @@
+[gd_scene format=3 uid="uid://ch0mescn00002"]
+
+[ext_resource type="Script" uid="uid://ch0mescript02" path="res://scripts/records_page.gd" id="1_records"]
+[ext_resource type="Texture2D" uid="uid://ci8uqcit7j8ri" path="res://assets/screen.png" id="2_bg"]
+[ext_resource type="Script" uid="uid://ch0medragscroll01" path="res://scripts/DragScroll.gd" id="3_drag"]
+
+[sub_resource type="Gradient" id="Gradient_veil"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.043, 0.086, 0.157, 0.45, 0.043, 0.086, 0.157, 0.78, 0.043, 0.086, 0.157, 0.95)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_veil"]
+gradient = SubResource("Gradient_veil")
+width = 16
+height = 1024
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_accent"]
+bg_color = Color(0.216, 0.443, 0.71, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_divider"]
+bg_color = Color(1, 1, 1, 0.1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_normal"]
+bg_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_hover"]
+bg_color = Color(1, 1, 1, 0.24)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action"]
+bg_color = Color(0.08, 0.13, 0.22, 0.95)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
+bg_color = Color(0.13, 0.19, 0.29, 0.98)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_del_normal"]
+bg_color = Color(0.78, 0.25, 0.28, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_del_hover"]
+bg_color = Color(0.88, 0.32, 0.34, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_del_pressed"]
+bg_color = Color(0.62, 0.18, 0.21, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skip_normal"]
+bg_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.22)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skip_hover"]
+bg_color = Color(1, 1, 1, 0.16)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.32)
+
+[node name="RecordsPage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_records")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Veil" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_veil")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AccentBar" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 54.0
+offset_right = 22.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_accent")
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 52.0
+offset_right = 330.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "训练记录"
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 96.0
+offset_right = 430.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.8, 0.89, 1)
+theme_override_font_sizes/font_size = 15
+text = "展示全部训练记录（含满分）"
+vertical_alignment = 1
+
+[node name="Divider" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 126.0
+offset_right = 456.0
+offset_bottom = 127.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_divider")
+
+[node name="CountLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 136.0
+offset_right = 240.0
+offset_bottom = 158.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6, 0.67, 0.76, 1)
+theme_override_font_sizes/font_size = 14
+text = "共 0 条记录"
+vertical_alignment = 1
+
+[node name="DeleteEnterButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 132.0
+offset_right = 456.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_skip_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_skip_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_skip_hover")
+text = "删除"
+
+[node name="返回首页按钮" type="Button" parent="."]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 52.0
+offset_right = 456.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_back_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_back_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_back_hover")
+text = "返回首页"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 166.0
+offset_right = -24.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_drag")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="EmptyLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 320.0
+offset_right = 140.0
+offset_bottom = 350.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "暂无训练记录"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EmptyHintLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 354.0
+offset_right = 200.0
+offset_bottom = 378.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.58, 0.65, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "完成一次训练后自动记录（含满分）"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ActionBar" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 562.0
+offset_right = 456.0
+offset_bottom = 652.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_action")
+
+[node name="SelectAllButton" type="Button" parent="ActionBar"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 22.0
+offset_right = 140.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_skip_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_skip_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_skip_hover")
+text = "全选"
+
+[node name="DeleteButton" type="Button" parent="ActionBar"]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 22.0
+offset_right = 280.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_del_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_del_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_del_pressed")
+text = "删除 (0)"
+
+[node name="CancelButton" type="Button" parent="ActionBar"]
+layout_mode = 0
+offset_left = 292.0
+offset_top = 22.0
+offset_right = 420.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_skip_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_skip_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_skip_hover")
+text = "取消"
+
+[node name="ConfirmDialog" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="ConfirmDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="DialogPanel" type="Panel" parent="ConfirmDialog"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -90.0
+offset_right = 170.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialog")
+
+[node name="MessageLabel" type="Label" parent="ConfirmDialog/DialogPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 24.0
+offset_right = 150.0
+offset_bottom = 84.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.93, 0.97, 1)
+theme_override_font_sizes/font_size = 17
+text = "确认删除？"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ConfirmButton" type="Button" parent="ConfirmDialog/DialogPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 104.0
+offset_right = 144.0
+offset_bottom = 152.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_del_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_del_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_del_pressed")
+text = "确认删除"
+
+[node name="CancelConfirmButton" type="Button" parent="ConfirmDialog/DialogPanel"]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 104.0
+offset_right = 316.0
+offset_bottom = 152.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_skip_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_skip_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_skip_hover")
+text = "取消"
+
+[node name="FooterLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -46.0
+offset_right = 120.0
+offset_bottom = -22.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "V1.0 · 仅供培训使用"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="返回首页按钮" to="." method="_on_back_click"]
+[connection signal="button_down" from="DeleteEnterButton" to="." method="_on_delete_mode_click"]
+[connection signal="button_down" from="ActionBar/SelectAllButton" to="." method="_on_select_all_click"]
+[connection signal="button_down" from="ActionBar/DeleteButton" to="." method="_on_delete_selected_click"]
+[connection signal="button_down" from="ActionBar/CancelButton" to="." method="_on_cancel_delete_click"]
+[connection signal="button_down" from="ConfirmDialog/DialogPanel/ConfirmButton" to="." method="_on_confirm_delete_click"]
+[connection signal="button_down" from="ConfirmDialog/DialogPanel/CancelConfirmButton" to="." method="_on_cancel_confirm_click"]

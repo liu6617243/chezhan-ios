@@ -1,0 +1,658 @@
+[gd_scene format=3 uid="uid://q1ne0653gdk5"]
+
+[ext_resource type="Script" uid="uid://jlnchyft5xir" path="res://scripts/IBP盘环控模块/ibp_hvac.gd" id="1_ibp_hvac"]
+[ext_resource type="Texture2D" uid="uid://b8r3k1huafksn" path="res://assets/IBP盘环控模块/IBP_HVAC.png" id="2_hvac_background"]
+[ext_resource type="Texture2D" uid="uid://tkkg3sjb6p8p" path="res://assets/IBP盘环控模块/IBP_HVAC_KEY.png" id="3_hvac_key"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator_off"]
+bg_color = Color(0.3, 0.3, 0.3, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_debug_button"]
+bg_color = Color(1, 1, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_button"]
+bg_color = Color(0.2, 0.6, 0.9, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="IBPHVACModule" type="Control" unique_id=382620485]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ibp_hvac")
+
+[node name="Background" type="ColorRect" parent="." unique_id=126777870]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="HVACImage" type="TextureRect" parent="." unique_id=1066491622]
+layout_mode = 0
+offset_left = 60.0
+offset_right = 1550.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_hvac_background")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Indicator1" type="Panel" parent="HVACImage" unique_id=300000002]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.062
+anchor_top = 0.576
+anchor_right = 0.078
+anchor_bottom = 0.592
+offset_left = 3.619995
+offset_top = -277.71997
+offset_right = 3.7799911
+offset_bottom = -265.24
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator_off")
+
+[node name="Indicator2" type="Panel" parent="HVACImage" unique_id=300000003]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.214
+anchor_top = 0.576
+anchor_right = 0.23
+anchor_bottom = 0.592
+offset_left = 13.139984
+offset_top = -277.71997
+offset_right = 13.299988
+offset_bottom = -265.24
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator_off")
+
+[node name="Indicator3" type="Button" parent="HVACImage" unique_id=300000004]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.326
+anchor_top = 0.576
+anchor_right = 0.342
+anchor_bottom = 0.592
+offset_left = 21.26001
+offset_top = -278.71997
+offset_right = 21.419983
+offset_bottom = -266.24
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator4" type="Button" parent="HVACImage" unique_id=300000005]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.422
+anchor_top = 0.576
+anchor_right = 0.438
+anchor_bottom = 0.592
+offset_left = 27.220032
+offset_top = -278.71997
+offset_right = 27.380005
+offset_bottom = -266.24
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator5" type="Button" parent="HVACImage" unique_id=300000006]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.636
+anchor_top = 0.556
+anchor_right = 0.652
+anchor_bottom = 0.572
+offset_left = 40.360046
+offset_top = -293.32
+offset_right = 41.51996
+offset_bottom = -280.84003
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator6" type="Button" parent="HVACImage" unique_id=300000007]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.722
+anchor_top = 0.556
+anchor_right = 0.739
+anchor_bottom = 0.572
+offset_left = 47.21997
+offset_top = -293.32
+offset_right = 45.890015
+offset_bottom = -280.84003
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator7" type="Button" parent="HVACImage" unique_id=300000008]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81
+anchor_top = 0.556
+anchor_right = 0.826
+anchor_bottom = 0.572
+offset_left = 50.099976
+offset_top = -294.32
+offset_right = 51.26001
+offset_bottom = -281.84003
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator8" type="Button" parent="HVACImage" unique_id=300000009]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.896
+anchor_top = 0.556
+anchor_right = 0.912
+anchor_bottom = 0.572
+offset_left = 56.95996
+offset_top = -293.32
+offset_right = 57.119995
+offset_bottom = -280.84003
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator9" type="Button" parent="HVACImage" unique_id=300000010]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.636
+anchor_top = 0.596
+anchor_right = 0.652
+anchor_bottom = 0.612
+offset_left = 40.360046
+offset_top = -261.12003
+offset_right = 41.51996
+offset_bottom = -248.63998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator10" type="Button" parent="HVACImage" unique_id=300000011]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.722
+anchor_top = 0.596
+anchor_right = 0.739
+anchor_bottom = 0.612
+offset_left = 47.21997
+offset_top = -261.12003
+offset_right = 46.890015
+offset_bottom = -248.63998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator11" type="Button" parent="HVACImage" unique_id=300000012]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81
+anchor_top = 0.594
+anchor_right = 0.826
+anchor_bottom = 0.611
+offset_left = 50.099976
+offset_top = -261.68
+offset_right = 51.26001
+offset_bottom = -248.92001
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator12" type="Button" parent="HVACImage" unique_id=300000013]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.896
+anchor_top = 0.596
+anchor_right = 0.912
+anchor_bottom = 0.612
+offset_left = 56.95996
+offset_top = -261.12003
+offset_right = 57.119995
+offset_bottom = -248.63998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator13" type="Button" parent="HVACImage" unique_id=300000014]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.694
+anchor_right = 0.057
+anchor_bottom = 0.71
+offset_left = 4.4000015
+offset_top = -179.68
+offset_right = 4.0699997
+offset_bottom = -167.19998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator14" type="Button" parent="HVACImage" unique_id=300000015]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.694
+anchor_right = 0.117
+anchor_bottom = 0.71
+offset_left = 6.0
+offset_top = -179.68
+offset_right = 4.669998
+offset_bottom = -167.19998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator15" type="Button" parent="HVACImage" unique_id=300000016]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.156
+anchor_top = 0.694
+anchor_right = 0.173
+anchor_bottom = 0.71
+offset_left = 11.559998
+offset_top = -179.68
+offset_right = 10.230011
+offset_bottom = -167.19998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator16" type="Button" parent="HVACImage" unique_id=300000017]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.214
+anchor_top = 0.694
+anchor_right = 0.231
+anchor_bottom = 0.71
+offset_left = 14.139984
+offset_top = -180.68
+offset_right = 12.809998
+offset_bottom = -168.19998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator17" type="Button" parent="HVACImage" unique_id=300000018]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.27
+anchor_top = 0.694
+anchor_right = 0.287
+anchor_bottom = 0.71
+offset_left = 18.699982
+offset_top = -179.68
+offset_right = 17.369995
+offset_bottom = -167.19998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator18" type="Button" parent="HVACImage" unique_id=300000019]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.364
+anchor_top = 0.694
+anchor_right = 0.381
+anchor_bottom = 0.71
+offset_left = 24.640015
+offset_top = -180.68
+offset_right = 23.309998
+offset_bottom = -168.19998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator19" type="Button" parent="HVACImage" unique_id=300000020]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.422
+anchor_top = 0.694
+anchor_right = 0.439
+anchor_bottom = 0.71
+offset_left = 29.220032
+offset_top = -180.68
+offset_right = 27.890015
+offset_bottom = -168.19998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator20" type="Button" parent="HVACImage" unique_id=300000021]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48
+anchor_top = 0.694
+anchor_right = 0.497
+anchor_bottom = 0.71
+offset_left = 30.799988
+offset_top = -180.68
+offset_right = 29.46997
+offset_bottom = -168.19998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator21" type="Button" parent="HVACImage" unique_id=300000022]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.536
+anchor_top = 0.694
+anchor_right = 0.553
+anchor_bottom = 0.71
+offset_left = 35.359985
+offset_top = -180.68
+offset_right = 34.03003
+offset_bottom = -168.19998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator22" type="Button" parent="HVACImage" unique_id=300000023]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.812
+anchor_right = 0.077
+anchor_bottom = 0.828
+offset_left = 5.600006
+offset_top = -82.63995
+offset_right = 4.270012
+offset_bottom = -70.160034
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator23" type="Button" parent="HVACImage" unique_id=300000024]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.156
+anchor_top = 0.812
+anchor_right = 0.172
+anchor_bottom = 0.828
+offset_left = 9.559998
+offset_top = -81.63995
+offset_right = 9.720001
+offset_bottom = -69.160034
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator24" type="Button" parent="HVACImage" unique_id=300000025]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25
+anchor_top = 0.812
+anchor_right = 0.267
+anchor_bottom = 0.828
+offset_left = 18.5
+offset_top = -82.63995
+offset_right = 17.170013
+offset_bottom = -70.160034
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator25" type="Button" parent="HVACImage" unique_id=300000026]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.326
+anchor_top = 0.812
+anchor_right = 0.342
+anchor_bottom = 0.828
+offset_left = 22.26001
+offset_top = -81.63995
+offset_right = 22.419983
+offset_bottom = -69.160034
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator26" type="Button" parent="HVACImage" unique_id=300000027]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.422
+anchor_top = 0.812
+anchor_right = 0.438
+anchor_bottom = 0.828
+offset_left = 26.220032
+offset_top = -82.63995
+offset_right = 26.380005
+offset_bottom = -70.160034
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator27" type="Button" parent="HVACImage" unique_id=300000028]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.516
+anchor_top = 0.812
+anchor_right = 0.532
+anchor_bottom = 0.828
+offset_left = 34.160034
+offset_top = -82.63995
+offset_right = 34.320007
+offset_bottom = -70.160034
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator28" type="Button" parent="HVACImage" unique_id=300000029]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.098
+anchor_top = 0.888
+anchor_right = 0.115
+anchor_bottom = 0.904
+offset_left = 7.980011
+offset_top = -16.359985
+offset_right = 6.649994
+offset_bottom = -3.880005
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator29" type="Button" parent="HVACImage" unique_id=300000030]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.192
+anchor_top = 0.888
+anchor_right = 0.209
+anchor_bottom = 0.904
+offset_left = 15.0
+offset_top = -16.0
+offset_right = 13.670013
+offset_bottom = -3.5200195
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator30" type="Button" parent="HVACImage" unique_id=300000031]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.288
+anchor_top = 0.888
+anchor_right = 0.305
+anchor_bottom = 0.904
+offset_left = 19.0
+offset_top = -17.0
+offset_right = 17.669983
+offset_bottom = -4.5200195
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator31" type="Button" parent="HVACImage" unique_id=300000032]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.384
+anchor_top = 0.888
+anchor_right = 0.401
+anchor_bottom = 0.904
+offset_left = 25.0
+offset_top = -17.0
+offset_right = 23.670044
+offset_bottom = -4.5200195
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator32" type="Button" parent="HVACImage" unique_id=300000033]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.478
+anchor_top = 0.888
+anchor_right = 0.495
+anchor_bottom = 0.904
+offset_left = 33.0
+offset_top = -17.0
+offset_right = 31.669983
+offset_bottom = -4.5200195
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator33" type="Button" parent="HVACImage" unique_id=300000034]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.636
+anchor_top = 0.85
+anchor_right = 0.653
+anchor_bottom = 0.866
+offset_left = 40.360046
+offset_top = -50.0
+offset_right = 40.03003
+offset_bottom = -37.52002
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator34" type="Button" parent="HVACImage" unique_id=300000035]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.722
+anchor_top = 0.85
+anchor_right = 0.739
+anchor_bottom = 0.866
+offset_left = 47.21997
+offset_top = -49.0
+offset_right = 46.890015
+offset_bottom = -36.52002
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator35" type="Button" parent="HVACImage" unique_id=300000036]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81
+anchor_top = 0.85
+anchor_right = 0.827
+anchor_bottom = 0.866
+offset_left = 51.099976
+offset_top = -50.0
+offset_right = 49.77002
+offset_bottom = -37.52002
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator36" type="Button" parent="HVACImage" unique_id=300000037]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.896
+anchor_top = 0.85
+anchor_right = 0.913
+anchor_bottom = 0.866
+offset_left = 56.95996
+offset_top = -50.0
+offset_right = 55.630005
+offset_bottom = -37.52002
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator37" type="Button" parent="HVACImage" unique_id=300000038]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.636
+anchor_top = 0.888
+anchor_right = 0.653
+anchor_bottom = 0.904
+offset_left = 40.360046
+offset_top = -16.359985
+offset_right = 40.03003
+offset_bottom = -3.880005
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator38" type="Button" parent="HVACImage" unique_id=300000039]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.721
+anchor_top = 0.89
+anchor_right = 0.738
+anchor_bottom = 0.906
+offset_left = 48.70996
+offset_top = -17.799988
+offset_right = 48.380005
+offset_bottom = -5.3200073
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator39" type="Button" parent="HVACImage" unique_id=300000040]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81
+anchor_top = 0.89
+anchor_right = 0.827
+anchor_bottom = 0.906
+offset_left = 51.099976
+offset_top = -16.799988
+offset_right = 49.77002
+offset_bottom = -4.3200073
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Indicator40" type="Button" parent="HVACImage" unique_id=300000041]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.896
+anchor_top = 0.888
+anchor_right = 0.913
+anchor_bottom = 0.904
+offset_left = 56.95996
+offset_top = -16.359985
+offset_right = 55.630005
+offset_bottom = -3.880005
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InvisibleButton" type="Button" parent="HVACImage" unique_id=2071473813]
+layout_mode = 0
+offset_left = 794.0
+offset_top = 128.0
+offset_right = 834.0
+offset_bottom = 168.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_debug_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_debug_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_debug_button")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_debug_button")
+
+[node name="HVACKeyButton" type="Button" parent="HVACImage" unique_id=1066491623]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.40600002
+anchor_right = 0.15
+anchor_bottom = 0.40600002
+offset_left = -16.5
+offset_top = -161.32
+offset_right = 19.5
+offset_bottom = -125.32001
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.43633232
+pivot_offset = Vector2(18, 18)
+icon = ExtResource("3_hvac_key")
+flat = true
+expand_icon = true
+
+[node name="BackButton" type="Button" parent="." unique_id=2071473814]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -700.0
+offset_right = 120.0
+offset_bottom = -640.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_back_button")
+text = "返回"
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

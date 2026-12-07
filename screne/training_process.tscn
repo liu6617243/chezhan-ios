@@ -1,0 +1,397 @@
+[gd_scene format=3 uid="uid://ch0mescn00004"]
+
+[ext_resource type="Script" uid="uid://ch0mescript04" path="res://scripts/training_process.gd" id="1_process"]
+[ext_resource type="Texture2D" uid="uid://ci8uqcit7j8ri" path="res://assets/screen.png" id="2_bg"]
+[ext_resource type="Script" uid="uid://ch0medragscroll01" path="res://scripts/DragScroll.gd" id="3_drag"]
+
+[sub_resource type="Gradient" id="Gradient_veil"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.043, 0.086, 0.157, 0.45, 0.043, 0.086, 0.157, 0.78, 0.043, 0.086, 0.157, 0.95)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_veil"]
+gradient = SubResource("Gradient_veil")
+width = 16
+height = 1024
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_accent"]
+bg_color = Color(0.216, 0.443, 0.71, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_divider"]
+bg_color = Color(1, 1, 1, 0.1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_normal"]
+bg_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_hover"]
+bg_color = Color(1, 1, 1, 0.24)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_video_frame"]
+bg_color = Color(0.07, 0.11, 0.19, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_replay_normal"]
+bg_color = Color(0.216, 0.443, 0.71, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_replay_hover"]
+bg_color = Color(0.28, 0.53, 0.81, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_replay_pressed"]
+bg_color = Color(0.14, 0.33, 0.55, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skip_normal"]
+bg_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.22)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skip_hover"]
+bg_color = Color(1, 1, 1, 0.16)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ctrl"]
+bg_color = Color(0.05, 0.08, 0.14, 0.78)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TrainingProcess" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_process")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Veil" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_veil")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AccentBar" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 54.0
+offset_right = 22.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_accent")
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 52.0
+offset_right = 250.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "训练过程"
+vertical_alignment = 1
+
+[node name="TaskLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 96.0
+offset_right = 430.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.8, 0.89, 1)
+theme_override_font_sizes/font_size = 15
+text = "训练任务"
+vertical_alignment = 1
+
+[node name="Divider" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 128.0
+offset_right = 456.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_divider")
+
+[node name="返回按钮" type="Button" parent="."]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 52.0
+offset_right = 456.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_back_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_back_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_back_hover")
+text = "返回"
+
+[node name="VideoFrame" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 148.0
+offset_right = 456.0
+offset_bottom = 400.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_video_frame")
+
+[node name="VideoPlayer" type="VideoStreamPlayer" parent="VideoFrame"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="FrameTexture" type="TextureRect" parent="VideoFrame"]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 424.0
+offset_bottom = 188.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VideoControls" type="Panel" parent="VideoFrame"]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 196.0
+offset_right = 424.0
+offset_bottom = 244.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ctrl")
+
+[node name="PlayPauseButton" type="Button" parent="VideoFrame/VideoControls"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 88.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_replay_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_replay_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_replay_pressed")
+text = "暂停"
+
+[node name="TimeLabel" type="Label" parent="VideoFrame/VideoControls"]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 6.0
+offset_right = 196.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "0:00 / 0:00"
+vertical_alignment = 1
+
+[node name="SeekSlider" type="HSlider" parent="VideoFrame/VideoControls"]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 12.0
+offset_right = 416.0
+offset_bottom = 36.0
+max_value = 1.0
+
+[node name="NoVideoLabel" type="Label" parent="VideoFrame"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 96.0
+offset_right = 180.0
+offset_bottom = 126.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+text = "暂无训练过程视频"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoVideoHint" type="Label" parent="VideoFrame"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 132.0
+offset_right = 200.0
+offset_bottom = 196.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "可将该任务的过程视频（mp4/webm/ogv）命名为任务名，放入项目 videos 目录；下方为本次训练的操作过程回放"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ReplayTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 412.0
+offset_right = 240.0
+offset_bottom = 436.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.85, 0.93, 1)
+theme_override_font_sizes/font_size = 16
+text = "操作过程回放"
+vertical_alignment = 1
+
+[node name="ReplayStatus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 412.0
+offset_right = 456.0
+offset_bottom = 436.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6, 0.67, 0.76, 1)
+theme_override_font_sizes/font_size = 14
+text = "共 0 步"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 442.0
+offset_right = -24.0
+offset_bottom = -114.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_drag")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ReplayButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 612.0
+offset_right = 164.0
+offset_bottom = 656.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_replay_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_replay_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_replay_pressed")
+text = "开始回放"
+
+[node name="SkipButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 612.0
+offset_right = 456.0
+offset_bottom = 656.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_skip_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_skip_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_skip_hover")
+text = "跳过"
+
+[node name="FooterLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -46.0
+offset_right = 120.0
+offset_bottom = -22.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "V1.0 · 仅供培训使用"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="返回按钮" to="." method="_on_back_click"]
+[connection signal="button_down" from="ReplayButton" to="." method="_on_replay_click"]
+[connection signal="button_down" from="SkipButton" to="." method="_on_skip_click"]
+[connection signal="button_down" from="VideoFrame/VideoControls/PlayPauseButton" to="." method="_on_play_pause_click"]
+[connection signal="value_changed" from="VideoFrame/VideoControls/SeekSlider" to="." method="_on_seek_changed"]

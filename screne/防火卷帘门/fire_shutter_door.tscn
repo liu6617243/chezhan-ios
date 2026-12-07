@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://bn4u21i7rr4au"]
+
+[ext_resource type="Script" uid="uid://b25n3lmm86fs4" path="res://scripts/防火卷帘门/fire_shutter_door.gd" id="1_fire_shutter"]
+[ext_resource type="Texture2D" uid="uid://dt1h6stvkkd6r" path="res://assets/防火卷帘门/fanghuojuanlianmenkuang.png" id="2_door_frame"]
+[ext_resource type="Texture2D" uid="uid://ca22pds1ilf7i" path="res://assets/防火卷帘门/fanghuojuanllian.png" id="3_door_curtain"]
+[ext_resource type="Texture2D" uid="uid://c3l40qo7fcsbl" path="res://assets/防火卷帘门/fanghuojuanliankongzhimianban.png" id="4_control_panel"]
+[ext_resource type="Texture2D" uid="uid://cy6i7kj1dxwe6" path="res://assets/防火卷帘门/juanliankey.png" id="5_key"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.2, 0.6, 0.9, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_up"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_down"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_stop"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="FireShutterDoor" type="Control" unique_id=100359509]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fire_shutter")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1496518947]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="DescriptionLabel" type="Label" parent="." unique_id=1036616399]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 120.0
+offset_right = 200.0
+offset_bottom = 154.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "防火卷帘门操作训练"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="." unique_id=241226782]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 120.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "返回"
+
+[node name="ControlPanelImage" type="TextureRect" parent="." unique_id=158956083]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 115.0
+offset_top = 500.0
+offset_right = -115.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_control_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonUp" type="Button" parent="ControlPanelImage" unique_id=10001]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 35.0
+offset_top = -135.0
+offset_right = 77.0
+offset_bottom = -93.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_up")
+
+[node name="ButtonDown" type="Button" parent="ControlPanelImage" unique_id=10002]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 35.0
+offset_top = -18.0
+offset_right = 77.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_down")
+
+[node name="ButtonStop" type="Button" parent="ControlPanelImage" unique_id=10003]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 35.0
+offset_top = -76.0
+offset_right = 77.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_stop")
+
+[node name="KeyIcon" type="TextureRect" parent="ControlPanelImage" unique_id=10005]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = 88.0
+offset_right = -58.0
+offset_bottom = 118.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(15, 15)
+texture = ExtResource("5_key")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonReset" type="Button" parent="ControlPanelImage/KeyIcon" unique_id=10004]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DoorFrameImage" type="Control" parent="." unique_id=2085263448]
+clip_contents = true
+anchors_preset = 0
+offset_left = 65.0
+offset_top = 180.0
+offset_right = 415.0
+offset_bottom = 600.0
+
+[node name="FrameTexture" type="TextureRect" parent="DoorFrameImage" unique_id=1280789547]
+layout_mode = 0
+offset_right = 350.0
+offset_bottom = 420.0
+texture = ExtResource("2_door_frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CurtainClipper" type="Control" parent="DoorFrameImage" unique_id=1280789546]
+clip_contents = true
+anchors_preset = 0
+offset_top = 47.0
+offset_right = 350.0
+offset_bottom = 427.0
+
+[node name="DoorCurtainImage" type="TextureRect" parent="DoorFrameImage/CurtainClipper" unique_id=1280789548]
+layout_mode = 0
+offset_left = 31.0
+offset_top = -50.0
+offset_right = 325.0
+offset_bottom = 392.0
+texture = ExtResource("3_door_curtain")
+expand_mode = 1
+stretch_mode = 5

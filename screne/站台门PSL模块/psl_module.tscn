@@ -1,0 +1,274 @@
+[gd_scene format=3 uid="uid://7fwxpie4jdwi"]
+
+[ext_resource type="Script" uid="uid://clrkxm3djq04s" path="res://scripts/站台门PSL模块/psl_module.gd" id="1_psl_module"]
+[ext_resource type="Texture2D" uid="uid://cvcudxyd0ev35" path="res://assets/站台门PSL模块/PSL.jpg" id="2_psl"]
+[ext_resource type="Texture2D" uid="uid://bpwvyafnhiehb" path="res://assets/站台门PSL模块/LCB_KEY.png" id="3_lcb_key"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator1"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator2"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator3"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator4"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator5"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator6_off"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator6_on"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator7_off"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator7_on"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator8_off"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator8_on"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="PSLModule" type="Control" unique_id=688122154]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_psl_module")
+
+[node name="Background" type="ColorRect" parent="." unique_id=723561167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="DescriptionLabel" type="Label" parent="." unique_id=2128080409]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 130.0
+offset_right = 150.0
+offset_bottom = 160.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "此模块作用为熟悉PSL控制面板"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="." unique_id=2128080398]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 140.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 24
+text = "返回"
+
+[node name="PSL_Image" type="TextureRect" parent="." unique_id=2128080397]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -360.0
+offset_right = 240.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_psl")
+expand_mode = 1
+
+[node name="IndicatorLight1" type="Panel" parent="PSL_Image" unique_id=2128080401]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 113.0
+offset_right = 268.0
+offset_bottom = 173.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator1")
+
+[node name="IndicatorLight2" type="Panel" parent="PSL_Image" unique_id=2128080402]
+visible = false
+layout_mode = 0
+offset_left = 106.5
+offset_top = 200.0
+offset_right = 166.5
+offset_bottom = 260.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator2")
+
+[node name="IndicatorLight3" type="Panel" parent="PSL_Image" unique_id=2128080403]
+visible = false
+layout_mode = 0
+offset_left = 307.0
+offset_top = 200.0
+offset_right = 367.0
+offset_bottom = 260.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator3")
+
+[node name="IndicatorLight4" type="Panel" parent="PSL_Image" unique_id=2128080404]
+visible = false
+layout_mode = 0
+offset_left = 111.5
+offset_top = 301.0
+offset_right = 171.5
+offset_bottom = 361.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator4")
+
+[node name="IndicatorLight5" type="Panel" parent="PSL_Image" unique_id=2128080405]
+layout_mode = 0
+offset_left = 307.0
+offset_top = 301.0
+offset_right = 367.0
+offset_bottom = 361.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator5")
+
+[node name="IndicatorLight8" type="Button" parent="PSL_Image" unique_id=2128080408]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 210.0
+offset_top = 594.0
+offset_right = 270.0
+offset_bottom = 654.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_indicator8_off")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_indicator8_off")
+theme_override_styles/hover = SubResource("StyleBoxFlat_indicator8_off")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_indicator8_off")
+
+[node name="LCBButton1" type="TextureRect" parent="PSL_Image" unique_id=2128080399]
+layout_mode = 0
+offset_left = 41.5
+offset_top = 339.0
+offset_right = 231.5
+offset_bottom = 529.0
+rotation = 2.268928
+pivot_offset = Vector2(95, 95)
+texture = ExtResource("3_lcb_key")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LCBButton1_Click" type="Button" parent="PSL_Image/LCBButton1" unique_id=2128080410]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -35.0
+offset_right = 35.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="LCBButton2" type="TextureRect" parent="PSL_Image" unique_id=2128080400]
+layout_mode = 0
+offset_left = 243.5
+offset_top = 339.0
+offset_right = 433.5
+offset_bottom = 529.0
+rotation = 2.268928
+pivot_offset = Vector2(95, 95)
+texture = ExtResource("3_lcb_key")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LCBButton2_Click" type="Button" parent="PSL_Image/LCBButton2" unique_id=2128080411]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -35.0
+offset_right = 35.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="IndicatorLight6" type="Button" parent="PSL_Image" unique_id=2128080406]
+layout_mode = 0
+offset_left = 111.5
+offset_top = 506.0
+offset_right = 171.5
+offset_bottom = 566.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_indicator6_off")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_indicator6_on")
+theme_override_styles/hover = SubResource("StyleBoxFlat_indicator6_off")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_indicator6_off")
+
+[node name="IndicatorLight7" type="Button" parent="PSL_Image" unique_id=2128080407]
+layout_mode = 0
+offset_left = 307.0
+offset_top = 504.5
+offset_right = 367.0
+offset_bottom = 564.5
+theme_override_styles/normal = SubResource("StyleBoxFlat_indicator7_off")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_indicator7_on")
+theme_override_styles/hover = SubResource("StyleBoxFlat_indicator7_off")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_indicator7_off")
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

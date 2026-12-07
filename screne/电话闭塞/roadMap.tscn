@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/电话闭塞/roadMap.jpg" id="1_roadmap"]
+[ext_resource type="Script" path="res://scripts/电话闭塞/roadMap.gd" id="1_roadmap_script"]
+[ext_resource type="Texture2D" path="res://assets/电话闭塞/train.png" id="2_train"]
+[ext_resource type="Texture2D" path="res://assets/电话闭塞/phone.png" id="3_phone"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/dialog.tscn" id="4_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/phone_call_dialog.tscn" id="5_phone_call_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/bise_operation_dialog.tscn" id="6_bise_operation_dialog"]
+[ext_resource type="Texture2D" path="res://assets/电话闭塞/800M.png" id="7_800m"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/m800_dialog.tscn" id="8_m800_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/a_station_report_dialog.tscn" id="9_a_station_report_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/station_arrival_dialog.tscn" id="10_station_arrival_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/c_station_bise_dialog.tscn" id="11_c_station_bise_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/train_arrival_report_dialog.tscn" id="12_train_arrival_report_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/train_departed_dialog.tscn" id="13_train_departed_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/c_station_report_dialog.tscn" id="14_c_station_report_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/c_station_departure_dialog.tscn" id="14_c_station_departure_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/c_station_release_dialog.tscn" id="15_c_station_release_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/a_station_report_to_a_dialog.tscn" id="16_a_station_report_to_a_dialog"]
+[ext_resource type="PackedScene" path="res://screne/电话闭塞/a_station_release_dialog.tscn" id="17_a_station_release_dialog"]
+[ext_resource type="PackedScene" path="res://screne/score_dialog.tscn" id="18_score_dialog"]
+[ext_resource type="PackedScene" path="res://screne/deduction_reasons_dialog.tscn" id="19_deduction_reasons_dialog"]
+
+[node name="roadMap" type="Control" unique_id=1896749224]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_roadmap_script")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1976267306]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=498847342]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 420.0
+grow_horizontal = 2
+texture = ExtResource("1_roadmap")
+expand_mode = 1
+
+[node name="TrainAContainer" type="Node2D" parent="TextureRect" unique_id=1234567890]
+position = Vector2(250, 297)
+
+[node name="Train" type="Sprite2D" parent="TextureRect/TrainAContainer" unique_id=1234567895]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_train")
+
+[node name="Label101" type="Label" parent="TextureRect/TrainAContainer" unique_id=1234567896]
+offset_left = -20.0
+offset_top = -60.0
+offset_right = 20.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "101"
+horizontal_alignment = 1
+
+[node name="TrainBContainer" type="Node2D" parent="TextureRect" unique_id=1234567891]
+position = Vector2(810, 297)
+
+[node name="TrainB" type="Sprite2D" parent="TextureRect/TrainBContainer" unique_id=1234567897]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_train")
+
+[node name="Label102" type="Label" parent="TextureRect/TrainBContainer" unique_id=1234567898]
+offset_left = -20.0
+offset_top = -60.0
+offset_right = 20.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "102"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="." unique_id=888888888]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 70.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 36
+text = "返回"
+
+[node name="Phone" type="TextureButton" parent="." unique_id=777777777]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 190.0
+offset_top = -220.0
+offset_right = 340.0
+offset_bottom = -70.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("3_phone")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Dialog" parent="." unique_id=610889248 instance=ExtResource("4_dialog")]
+layout_mode = 1
+
+[node name="PhoneCallDialog" parent="." unique_id=1262467987 instance=ExtResource("5_phone_call_dialog")]
+layout_mode = 1
+
+[node name="BiseOperationDialog" parent="." unique_id=1262467988 instance=ExtResource("6_bise_operation_dialog")]
+layout_mode = 1
+
+[node name="M800Button" type="TextureButton" parent="." unique_id=1262467989]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -270.0
+offset_right = -100.0
+offset_bottom = -70.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("7_800m")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="M800Dialog" parent="." unique_id=1262467990 instance=ExtResource("8_m800_dialog")]
+layout_mode = 1
+
+[node name="AStationReportDialog" parent="." unique_id=1262467991 instance=ExtResource("9_a_station_report_dialog")]
+layout_mode = 1
+
+[node name="StationArrivalDialog" parent="." unique_id=1262467992 instance=ExtResource("10_station_arrival_dialog")]
+layout_mode = 1
+
+[node name="CStationBiseDialog" parent="." unique_id=1262467993 instance=ExtResource("11_c_station_bise_dialog")]
+layout_mode = 1
+
+[node name="TrainArrivalReportDialog" parent="." unique_id=1362467994 instance=ExtResource("12_train_arrival_report_dialog")]
+layout_mode = 1
+
+[node name="TrainDepartedDialog" parent="." unique_id=1362467995 instance=ExtResource("13_train_departed_dialog")]
+layout_mode = 1
+
+[node name="CStationReportDialog" parent="." unique_id=1362467996 instance=ExtResource("14_c_station_report_dialog")]
+layout_mode = 1
+
+[node name="CStationDepartureDialog" parent="." instance=ExtResource("14_c_station_departure_dialog")]
+layout_mode = 1
+
+[node name="CStationReleaseDialog" parent="." unique_id=1362467997 instance=ExtResource("15_c_station_release_dialog")]
+layout_mode = 1
+
+[node name="AStationReportToADialog" parent="." unique_id=1362467998 instance=ExtResource("16_a_station_report_to_a_dialog")]
+layout_mode = 1
+
+[node name="AStationReleaseDialog" parent="." unique_id=1362467999 instance=ExtResource("17_a_station_release_dialog")]
+layout_mode = 1
+
+[node name="ScoreDialog" parent="." instance=ExtResource("18_score_dialog")]
+layout_mode = 1
+
+[node name="DeductionReasonsDialog" parent="." instance=ExtResource("19_deduction_reasons_dialog")]
+layout_mode = 1
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Phone" to="." method="_on_phone_pressed"]
+[connection signal="pressed" from="M800Button" to="." method="_on_m800_pressed"]

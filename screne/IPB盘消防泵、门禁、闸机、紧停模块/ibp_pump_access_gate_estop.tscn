@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://dkr04thhesxo6"]
+
+[ext_resource type="Script" uid="uid://bqpwtyh0kp3c1" path="res://scripts/IPB盘消防泵、门禁、闸机、紧停模块/ibp_pump_access_gate_estop.gd" id="1_ibp_pump"]
+[ext_resource type="Texture2D" uid="uid://ds47hp2qpan62" path="res://assets/IPB盘消防泵、门禁、闸机、紧停模块/IBP_FirePump_AccessGate_AG_EmergencyStop.jpg" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://do60bseh868qc" path="res://assets/IPB盘消防泵、门禁、闸机、紧停模块/IBP_KEY.png" id="3_ibp_key"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator_off"]
+bg_color = Color(0.3, 0.3, 0.3, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_indicator_on"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.2, 0.6, 0.9, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="IBPPumpAccessGateEstop" type="Control" unique_id=200000001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ibp_pump")
+
+[node name="Background" type="ColorRect" parent="." unique_id=200000002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=200000003]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -240.0
+offset_right = 240.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_background")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="KeyButton1" type="TextureRect" parent="BackgroundImage" unique_id=2060825924]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.079
+anchor_top = 0.781
+anchor_right = 0.15
+anchor_bottom = 0.85200006
+offset_left = 0.07999802
+offset_top = 0.11999512
+offset_bottom = 0.039978027
+pivot_offset = Vector2(17, 17)
+texture = ExtResource("3_ibp_key")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="BackgroundImage/KeyButton1" unique_id=200000012]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 30.0
+
+[node name="KeyButton2" type="TextureRect" parent="BackgroundImage" unique_id=532096945]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.57500005
+anchor_top = 0.77900004
+anchor_right = 0.646
+anchor_bottom = 0.85
+offset_left = -3.0517578e-05
+offset_top = 0.07998657
+offset_right = -0.08001709
+rotation = 1.5707964
+pivot_offset = Vector2(17, 17)
+texture = ExtResource("3_ibp_key")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="BackgroundImage/KeyButton2" unique_id=200000014]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 30.0
+
+[node name="Indicator1" type="Panel" parent="BackgroundImage" unique_id=200000020]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.279
+anchor_top = 0.171
+anchor_right = 0.30600002
+anchor_bottom = 0.19800001
+offset_left = 0.07998657
+offset_top = -0.08000183
+offset_right = 0.11999512
+offset_bottom = -0.040008545
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator_off")
+
+[node name="Indicator6" type="Panel" parent="BackgroundImage" unique_id=200000025]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.28100002
+anchor_top = 0.39800003
+anchor_right = 0.30800003
+anchor_bottom = 0.425
+offset_left = 0.11999512
+offset_top = -0.040008545
+offset_right = 0.1599884
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator_on")
+
+[node name="Indicator2" type="Panel" parent="BackgroundImage" unique_id=200000021]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.544
+anchor_top = 0.162
+anchor_right = 0.587
+anchor_bottom = 0.20600002
+offset_left = -0.120025635
+offset_top = 0.23999786
+offset_right = 0.23999023
+offset_bottom = 0.11999512
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator_off")
+
+[node name="Indicator2Button" type="Button" parent="BackgroundImage/Indicator2" unique_id=200000041]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+
+[node name="Indicator3" type="Panel" parent="BackgroundImage" unique_id=200000022]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.544
+anchor_top = 0.523
+anchor_right = 0.587
+anchor_bottom = 0.56700003
+offset_left = -0.120025635
+offset_top = -0.040008545
+offset_right = 0.23999023
+offset_bottom = -0.16000366
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator_off")
+
+[node name="Indicator3Button" type="Button" parent="BackgroundImage/Indicator3" unique_id=200000042]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+
+[node name="Indicator4" type="Panel" parent="BackgroundImage" unique_id=200000023]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.275
+anchor_top = 0.79600006
+anchor_right = 0.317
+anchor_bottom = 0.837
+offset_top = -0.08001709
+offset_right = -0.16000366
+offset_bottom = 0.23999023
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator_off")
+
+[node name="Indicator4Button" type="Button" parent="BackgroundImage/Indicator4" unique_id=200000043]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+
+[node name="Indicator5" type="Panel" parent="BackgroundImage" unique_id=200000024]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81900007
+anchor_top = 0.794
+anchor_right = 0.86
+anchor_bottom = 0.83500004
+offset_left = -0.120025635
+offset_top = -0.120025635
+offset_right = 0.19998169
+offset_bottom = 0.19998169
+theme_override_styles/panel = SubResource("StyleBoxFlat_indicator_off")
+
+[node name="Indicator5Button" type="Button" parent="BackgroundImage/Indicator5" unique_id=200000044]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+
+[node name="ActionButton1" type="Button" parent="BackgroundImage" unique_id=200000030]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18300001
+anchor_top = 0.47900003
+anchor_right = 0.22700001
+anchor_bottom = 0.523
+offset_left = 0.15999603
+offset_top = 0.07998657
+offset_right = 0.039993286
+offset_bottom = -0.040008545
+
+[node name="ActionButton2" type="Button" parent="BackgroundImage" unique_id=200000031]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81500006
+anchor_top = 0.162
+anchor_right = 0.85800004
+anchor_bottom = 0.20600002
+offset_left = -0.2000122
+offset_top = 0.23999786
+offset_right = 0.15997314
+offset_bottom = 0.12000275
+
+[node name="ActionButton3" type="Button" parent="BackgroundImage" unique_id=200000032]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81900007
+anchor_top = 0.523
+anchor_right = 0.86200005
+anchor_bottom = 0.56700003
+offset_left = -0.120025635
+offset_top = -0.040008545
+offset_right = 0.23999023
+offset_bottom = -0.16000366
+
+[node name="BackButton" type="Button" parent="." unique_id=200000005]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 60.0
+offset_right = 110.0
+offset_bottom = 115.0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "返回"
