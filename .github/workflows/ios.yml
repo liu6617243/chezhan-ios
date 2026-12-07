@@ -40,39 +40,50 @@ jobs:
           test -d build/ios_xcode/chezhan.xcodeproj || { echo "::error::Xcode project not found after export"; exit 1; }
           echo "Xcode project exported OK"
 
-      # Godot 4.7.2 的 shouldAutorotate 在 SCREEN_LANDSCAPE/SCREEN_PORTRAIT 固定方向下返回 NO，
-      # 使 screen_set_orientation() 发出的 requestGeometryUpdate 被 iOS 忽略。
-      # 这里把 GDTViewController.shouldAutorotate 强制为 YES，
-      # Godot 的 propagateUIPreferencesToRootViewController 会把该 IMP 同步到 hosting controller。
-      - name: Patch iOS orientation (force shouldAutorotate for fixed orientation)
+      # Godot 4.7.2 的 shouldAutorotate 在固定方向下返回 NO，导致 screen_set_orientation 失效。
+      # constructor 太早（GDTViewController 可能尚未注册），改用 +load category 在类注册时打补丁。
+      - name: Patch iOS orientation (force shouldAutorotate via +load category)
         run: |
           set -euo pipefail
           cd build/ios_xcode
           DUMMY=$(find . -name dummy.cpp | head -1)
           if [ -z "$DUMMY" ]; then echo "::error::dummy.cpp not found"; exit 1; fi
-          echo "Patching $DUMMY"
-          cat >> "$DUMMY" <<'OBJC_PATCH'
+          PROJ=$(find . -name project.pbxproj | head -1)
+          if [ -z "$PROJ" ]; then echo "::error::project.pbxproj not found"; exit 1; fi
+          echo "Patching $DUMMY + $PROJ"
+          mv "$DUMMY" "${DUMMY%.cpp}.mm"
+          python3 - "$PROJ" <<'PBX_PATCH'
+          import re, sys
+          p = sys.argv[1]
+          s = open(p, encoding="utf-8").read()
+          s = re.sub(r'(\b[0-9A-F]{24} /\* dummy\.cpp \*/ = \{isa = PBXFileReference; )lastKnownFileType = sourcecode\.cpp\.cpp;', r'\1lastKnownFileType = sourcecode.cpp.objcpp;', s)
+          s = s.replace("dummy.cpp", "dummy.mm")
+          open(p, "w", encoding="utf-8").write(s)
+          PBX_PATCH
+          cat > "${DUMMY%.cpp}.mm" <<'OBJC_PATCH'
+          #import <objc/runtime.h>
+          #import <UIKit/UIKit.h>
 
-          #include <objc/runtime.h>
-          #include <objc/message.h>
-
-          typedef BOOL (*GodotAutorotateIMP)(id, SEL);
+          @class GDTViewController;
 
           static BOOL godot_force_autorotate(id self, SEL _cmd) {
               return YES;
           }
 
-          __attribute__((constructor))
-          static void install_godot_orientation_patch(void) {
-              Class cls = objc_getClass("GDTViewController");
-              if (!cls) {
-                  return;
+          @interface GDTViewController (OrientationFix)
+          @end
+
+          @implementation GDTViewController (OrientationFix)
+          + (void)load {
+              Class cls = [GDTViewController class];
+              if (cls) {
+                  class_replaceMethod(cls, @selector(shouldAutorotate),
+                      (IMP)godot_force_autorotate, "c@:");
               }
-              class_replaceMethod(cls, sel_registerName("shouldAutorotate"),
-                  (IMP)godot_force_autorotate, "c@:");
           }
+          @end
           OBJC_PATCH
-          echo "Orientation patch installed"
+          echo "Orientation patch installed via +load category"
 
       - name: Build unsigned IPA with xcodebuild
         run: |
