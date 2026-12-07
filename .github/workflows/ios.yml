@@ -11,10 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Godot 4.6.1 and iOS export templates
+      - name: Install Godot 4.7.2 and iOS export templates
         run: |
           set -euo pipefail
-          VER="4.6.1"
+          VER="4.7.2"
           BASE="https://github.com/godotengine/godot/releases/download/${VER}-stable"
           curl -fsSL -o godot.zip "$BASE/Godot_v${VER}-stable_macos.universal.zip"
           curl -fsSL -o templates.tpz "$BASE/Godot_v${VER}-stable_export_templates.tpz"
