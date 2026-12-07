@@ -1,0 +1,69 @@
+name: Build iOS IPA (unsigned)
+
+# 手动触发：GitHub 仓库 → Actions → "Build iOS IPA (unsigned)" → Run workflow
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot 4.6.1 and iOS export templates
+        run: |
+          set -euo pipefail
+          VER="4.6.1"
+          BASE="https://github.com/godotengine/godot/releases/download/${VER}-stable"
+          curl -fsSL -o godot.zip "$BASE/Godot_v${VER}-stable_macos.universal.zip"
+          curl -fsSL -o templates.tpz "$BASE/Godot_v${VER}-stable_export_templates.tpz"
+          unzip -q godot.zip -d godot_app
+          GODOT="$(pwd)/godot_app/Godot_v${VER}-stable_macos.universal/Godot.app/Contents/MacOS/Godot"
+          chmod +x "$GODOT"
+          echo "$GODOT" > "$GITHUB_WORKSPACE/.godot_path"
+          TD="$HOME/Library/Application Support/Godot/export_templates/${VER}.stable"
+          mkdir -p "$TD"
+          unzip -q templates.tpz -d tpz
+          cp -R tpz/templates/* "$TD/"
+          "$GODOT" --version
+          xcodebuild -version
+
+      - name: Export Xcode project from Godot
+        run: |
+          set -euo pipefail
+          GODOT="$(cat "$GITHUB_WORKSPACE/.godot_path")"
+          mkdir -p build/ios_xcode
+          "$GODOT" --headless --path . --export-release "iOS" "$(pwd)/build/ios_xcode/chezhan.ipa" 2>&1 | tail -40
+          test -d build/ios_xcode/chezhan.xcodeproj || { echo "::error::Xcode project not found after export"; exit 1; }
+          echo "Xcode project exported OK"
+
+      - name: Build unsigned IPA with xcodebuild
+        run: |
+          set -euo pipefail
+          cd build/ios_xcode
+          xcodebuild \
+            -project chezhan.xcodeproj \
+            -scheme chezhan \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$(pwd)/chezhan.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY= \
+            archive
+          APP="$(pwd)/chezhan.xcarchive/Products/Applications/chezhan.app"
+          test -d "$APP" || { echo "::error::chezhan.app not found in archive"; exit 1; }
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -q -r chezhan-unsigned.ipa Payload
+          ls -lh chezhan-unsigned.ipa
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: chezhan-ios-unsigned-ipa
+          path: build/ios_xcode/chezhan-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
