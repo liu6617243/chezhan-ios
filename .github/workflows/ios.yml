@@ -66,10 +66,7 @@ jobs:
           test -d build/ios_xcode/chezhan.xcodeproj || { echo "::error::Xcode project not found after export"; exit 1; }
           echo "Xcode project exported OK"
 
-      # FIX-V7: 修复 V6 定时器被 ARC 释放的 bug（改 static 强引用）。
-      # 加 setStatusBarOrientation 底层 API（带异常保护），绕过 SwiftUI 方法分发。
-      # 弹窗显示 BASE/AUTO/DELEGATE 全链路诊断。
-      - name: Patch iOS orientation with FIX-V7
+      - name: Patch iOS orientation with FIX-V7a
         run: |
           set -euo pipefail
           cd build/ios_xcode
@@ -90,6 +87,7 @@ jobs:
           cat >> "${DUMMY%.cpp}.mm" <<'OBJC_PATCH'
 
           #import <objc/runtime.h>
+          #import <objc/message.h>
           #import <UIKit/UIKit.h>
           #include <string.h>
 
@@ -221,7 +219,7 @@ jobs:
                                       dg = [NSString stringWithFormat:@"%@/%lu", NSStringFromClass([delegate class]), (unsigned long)dm];
                                   }
                               } @catch (NSException *e) { dg = [NSString stringWithFormat:@"ERR:%@", e.reason]; }
-                              NSString *msg = [NSString stringWithFormat:@"PATCH=FIX-V7\nENV=%s\nVMASK=%lu\nBASE=%lu\nROOT=%@\nRMASK=%lu\nAUTO=%@\nDELEGATE=%@\nACTUAL=%@\nROTATE=%ld\n%@", getenv("CHZH_ORIENT") ?: "none", (unsigned long)godot_current_mask(), (unsigned long)baseMask, NSStringFromClass([root class]), (unsigned long)(root ? [root supportedInterfaceOrientations] : 0), ra ? @"YES" : @"NO", dg, actualStr, (long)gRotateCalls, gFixLog];
+                              NSString *msg = [NSString stringWithFormat:@"PATCH=FIX-V7a\nENV=%s\nVMASK=%lu\nBASE=%lu\nROOT=%@\nRMASK=%lu\nAUTO=%@\nDELEGATE=%@\nACTUAL=%@\nROTATE=%ld\n%@", getenv("CHZH_ORIENT") ?: "none", (unsigned long)godot_current_mask(), (unsigned long)baseMask, NSStringFromClass([root class]), (unsigned long)(root ? [root supportedInterfaceOrientations] : 0), ra ? @"YES" : @"NO", dg, actualStr, (long)gRotateCalls, gFixLog];
                               UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Orientation Diag" message:msg preferredStyle:UIAlertControllerStyleAlert];
                               [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
                               [root presentViewController:alert animated:YES completion:nil];
@@ -233,7 +231,7 @@ jobs:
           }
           @end
           OBJC_PATCH
-          echo "FIX-V7 patch installed"
+          echo "FIX-V7a patch installed"
 
       - name: Build unsigned IPA with xcodebuild
         run: |
