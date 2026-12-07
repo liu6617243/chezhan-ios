@@ -40,10 +40,9 @@ jobs:
           test -d build/ios_xcode/chezhan.xcodeproj || { echo "::error::Xcode project not found after export"; exit 1; }
           echo "Xcode project exported OK"
 
-      # Godot 4.7.2 的 shouldAutorotate 在固定方向下返回 NO，导致 screen_set_orientation 失效。
-      # constructor 太早（GDTViewController 可能尚未注册），改用 +load category 在类注册时打补丁。
+      # 诊断版：+load category patch shouldAutorotate=YES，并在启动后弹诊断框显示方向状态。
       # 必须用 >> 追加，保留 dummy.cpp 里 Godot 生成的插件初始化函数定义。
-      - name: Patch iOS orientation (force shouldAutorotate via +load category)
+      - name: Patch iOS orientation with diagnostics (DIAG-V1)
         run: |
           set -euo pipefail
           cd build/ios_xcode
@@ -69,24 +68,37 @@ jobs:
           @interface GDTViewController : UIViewController
           @end
 
-          static BOOL godot_force_autorotate(id self, SEL _cmd) {
-              return YES;
-          }
+          static BOOL godot_force_autorotate(id self, SEL _cmd) { return YES; }
 
           @interface GDTViewController (OrientationFix)
           @end
-
           @implementation GDTViewController (OrientationFix)
           + (void)load {
               Class cls = [GDTViewController class];
-              if (cls) {
-                  class_replaceMethod(cls, @selector(shouldAutorotate),
-                      (IMP)godot_force_autorotate, "c@:");
-              }
+              if (!cls) return;
+              class_replaceMethod(cls, @selector(shouldAutorotate), (IMP)godot_force_autorotate, "c@:");
+              Method m = class_getInstanceMethod(cls, @selector(viewDidAppear:));
+              IMP origIMP = method_getImplementation(m);
+              IMP diagIMP = imp_implementationWithBlock(^(id self, BOOL animated) {
+                  ((void (*)(id, SEL, BOOL))origIMP)(self, @selector(viewDidAppear:), animated);
+                  static dispatch_once_t onceToken;
+                  dispatch_once(&onceToken, ^{
+                      dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                          UIViewController *vc = (UIViewController *)self;
+                          UIWindow *win = vc.view.window;
+                          UIViewController *root = win.rootViewController;
+                          NSString *msg = [NSString stringWithFormat:@"PATCH=DIAG-V1\nWIN=%@\nROOT=%@\nSCENE=%@\nAUTO=%@", win ? @"YES" : @"NO", NSStringFromClass([root class]), win.windowScene ? @"YES" : @"NO", [vc shouldAutorotate] ? @"YES" : @"NO"];
+                          UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Orientation Diag" message:msg preferredStyle:UIAlertControllerStyleAlert];
+                          [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+                          [root presentViewController:alert animated:YES completion:nil];
+                      });
+                  });
+              });
+              class_replaceMethod(cls, @selector(viewDidAppear:), diagIMP, method_getTypeEncoding(m));
           }
           @end
           OBJC_PATCH
-          echo "Orientation patch installed via +load category"
+          echo "DIAG-V1 patch installed"
 
       - name: Build unsigned IPA with xcodebuild
         run: |
@@ -106,8 +118,6 @@ jobs:
             archive
           APP="$(pwd)/chezhan.xcarchive/Products/Applications/chezhan.app"
           test -d "$APP" || { echo "::error::chezhan.app not found in archive"; exit 1; }
-          echo "--- Info.plist orientations ---"
-          plutil -p "$APP/Info.plist" | grep -A8 UISupportedInterfaceOrientations || true
           mkdir -p Payload
           cp -R "$APP" Payload/
           zip -q -r chezhan-unsigned.ipa Payload
