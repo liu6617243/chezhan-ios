@@ -66,10 +66,10 @@ jobs:
           test -d build/ios_xcode/chezhan.xcodeproj || { echo "::error::Xcode project not found after export"; exit 1; }
           echo "Xcode project exported OK"
 
-      # FIX-V6: 地毯式 patch 所有方向查询源头。
-      # 1) UIViewController 基类 2) 所有名字含 UIHostingController 的类 3) AppDelegate。
-      # 每次 apply 前重新 patch，配合持续重试。弹窗显示 ROOT/RMASK/ACTUAL 验证。
-      - name: Patch iOS orientation with FIX-V6
+      # FIX-V7: 修复 V6 定时器被 ARC 释放的 bug（改 static 强引用）。
+      # 加 setStatusBarOrientation 底层 API（带异常保护），绕过 SwiftUI 方法分发。
+      # 弹窗显示 BASE/AUTO/DELEGATE 全链路诊断。
+      - name: Patch iOS orientation with FIX-V7
         run: |
           set -euo pipefail
           cd build/ios_xcode
@@ -97,7 +97,6 @@ jobs:
           @end
 
           static BOOL godot_force_autorotate(id self, SEL _cmd) { return YES; }
-
           static UIInterfaceOrientationMask godot_current_mask(void) {
               const char *env = getenv("CHZH_ORIENT");
               if (env && strcmp(env, "landscape") == 0) return UIInterfaceOrientationMaskLandscape;
@@ -110,6 +109,7 @@ jobs:
           static NSMutableString *gFixLog = [NSMutableString string];
           static __weak UIViewController *gWeakVC = nil;
           static NSInteger gRotateCalls = 0;
+          static dispatch_source_t gTimer = nil;
 
           static void godot_patch_all_sources(void) {
               Method sm = class_getInstanceMethod([GDTViewController class], @selector(supportedInterfaceOrientations));
@@ -117,9 +117,8 @@ jobs:
               if (!sm || !am) return;
               IMP simp = method_getImplementation(sm), aimp = method_getImplementation(am);
               const char *senc = method_getTypeEncoding(sm), *aenc = method_getTypeEncoding(am);
-              Class uivc = [UIViewController class];
-              class_replaceMethod(uivc, @selector(supportedInterfaceOrientations), simp, senc);
-              class_replaceMethod(uivc, @selector(shouldAutorotate), aimp, aenc);
+              class_replaceMethod([UIViewController class], @selector(supportedInterfaceOrientations), simp, senc);
+              class_replaceMethod([UIViewController class], @selector(shouldAutorotate), aimp, aenc);
               int num = objc_getClassList(NULL, 0);
               Class *buf = (Class *)malloc(sizeof(Class) * (num > 0 ? num : 1));
               objc_getClassList(buf, num);
@@ -132,9 +131,7 @@ jobs:
               }
               free(buf);
               id delegate = [UIApplication sharedApplication].delegate;
-              if (delegate) {
-                  class_replaceMethod([delegate class], @selector(application:supportedInterfaceOrientationsForWindow:), (IMP)godot_app_mask, "Q@:@@");
-              }
+              if (delegate) class_replaceMethod([delegate class], @selector(application:supportedInterfaceOrientationsForWindow:), (IMP)godot_app_mask, "Q@:@@");
           }
 
           static void godot_apply_orientation(void) {
@@ -145,13 +142,26 @@ jobs:
               UIViewController *root = win.rootViewController ?: vc;
               godot_patch_all_sources();
               [root setNeedsUpdateOfSupportedInterfaceOrientations];
+              BOOL wantLandscape = (godot_current_mask() & UIInterfaceOrientationMaskLandscape) != 0;
+              @try {
+                  UIApplication *app = [UIApplication sharedApplication];
+                  SEL sel = @selector(setStatusBarOrientation:animated:);
+                  if ([app respondsToSelector:sel]) {
+                      ((void (*)(id, SEL, NSInteger, BOOL))objc_msgSend)(app, sel, wantLandscape ? 3 : 1, YES);
+                      [gFixLog appendString:@"SBO=OK; "];
+                  } else {
+                      [gFixLog appendString:@"SBO=NORESP; "];
+                  }
+              } @catch (NSException *e) {
+                  [gFixLog appendFormat:@"SBOERR=%@; ", e.reason];
+              }
               if (@available(iOS 16.0, *)) {
                   UIWindowScene *scene = win.windowScene;
                   if (!scene) return;
                   UIWindowSceneGeometryPreferencesIOS *prefs = [[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:godot_current_mask()];
                   gRotateCalls++;
                   [scene requestGeometryUpdateWithPreferences:prefs errorHandler:^(NSError *error) {
-                      if (error) [gFixLog appendFormat:@"ERR=%@;", error.localizedDescription];
+                      if (error) [gFixLog appendFormat:@"GEOERR=%@;", error.localizedDescription];
                   }];
               } else {
                   gRotateCalls++;
@@ -167,8 +177,7 @@ jobs:
               if (@available(iOS 16.0, *)) {
                   UIInterfaceOrientation actual = win.windowScene.interfaceOrientation;
                   BOOL actualLandscape = UIInterfaceOrientationIsLandscape(actual);
-                  UIInterfaceOrientationMask want = godot_current_mask();
-                  BOOL wantLandscape = (want & UIInterfaceOrientationMaskLandscape) != 0;
+                  BOOL wantLandscape = (godot_current_mask() & UIInterfaceOrientationMaskLandscape) != 0;
                   if (wantLandscape != actualLandscape) godot_apply_orientation();
               }
           }
@@ -189,19 +198,30 @@ jobs:
                       ((void (*)(id, SEL, BOOL))origIMP)(self, @selector(viewDidAppear:), animated);
                       UIViewController *vc = (UIViewController *)self;
                       gWeakVC = vc;
+                      godot_patch_all_sources();
                       dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ godot_apply_orientation(); });
                       static dispatch_once_t onceToken;
                       dispatch_once(&onceToken, ^{
-                          dispatch_source_t timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
-                          dispatch_source_set_timer(timer, dispatch_walltime(NULL, 0), (uint64_t)(0.5 * NSEC_PER_SEC), 0);
-                          dispatch_source_set_event_handler(timer, ^{ godot_watch_orientation(); });
-                          dispatch_resume(timer);
+                          gTimer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
+                          dispatch_source_set_timer(gTimer, dispatch_walltime(NULL, 0), (uint64_t)(0.5 * NSEC_PER_SEC), 0);
+                          dispatch_source_set_event_handler(gTimer, ^{ godot_watch_orientation(); });
+                          dispatch_resume(gTimer);
                           dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(6 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                               UIViewController *root = vc.view.window.rootViewController;
                               UIWindowScene *scene = vc.view.window.windowScene;
                               UIInterfaceOrientation ao = scene.interfaceOrientation;
                               NSString *actualStr = UIInterfaceOrientationIsLandscape(ao) ? @"Landscape" : @"Portrait";
-                              NSString *msg = [NSString stringWithFormat:@"PATCH=FIX-V6\nENV=%s\nVMASK=%lu\nROOT=%@\nRMASK=%lu\nACTUAL=%@\nROTATE=%ld\n%@", getenv("CHZH_ORIENT") ?: "none", (unsigned long)godot_current_mask(), NSStringFromClass([root class]), (unsigned long)(root ? [root supportedInterfaceOrientations] : 0), actualStr, (long)gRotateCalls, gFixLog];
+                              NSUInteger baseMask = [[UIViewController new] supportedInterfaceOrientations];
+                              BOOL ra = root ? [root shouldAutorotate] : NO;
+                              id delegate = [UIApplication sharedApplication].delegate;
+                              NSString *dg = @"none";
+                              @try {
+                                  if (delegate && [delegate respondsToSelector:@selector(application:supportedInterfaceOrientationsForWindow:)]) {
+                                      NSUInteger dm = [(id<UIApplicationDelegate>)delegate application:[UIApplication sharedApplication] supportedInterfaceOrientationsForWindow:vc.view.window];
+                                      dg = [NSString stringWithFormat:@"%@/%lu", NSStringFromClass([delegate class]), (unsigned long)dm];
+                                  }
+                              } @catch (NSException *e) { dg = [NSString stringWithFormat:@"ERR:%@", e.reason]; }
+                              NSString *msg = [NSString stringWithFormat:@"PATCH=FIX-V7\nENV=%s\nVMASK=%lu\nBASE=%lu\nROOT=%@\nRMASK=%lu\nAUTO=%@\nDELEGATE=%@\nACTUAL=%@\nROTATE=%ld\n%@", getenv("CHZH_ORIENT") ?: "none", (unsigned long)godot_current_mask(), (unsigned long)baseMask, NSStringFromClass([root class]), (unsigned long)(root ? [root supportedInterfaceOrientations] : 0), ra ? @"YES" : @"NO", dg, actualStr, (long)gRotateCalls, gFixLog];
                               UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Orientation Diag" message:msg preferredStyle:UIAlertControllerStyleAlert];
                               [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
                               [root presentViewController:alert animated:YES completion:nil];
@@ -213,7 +233,7 @@ jobs:
           }
           @end
           OBJC_PATCH
-          echo "FIX-V6 patch installed"
+          echo "FIX-V7 patch installed"
 
       - name: Build unsigned IPA with xcodebuild
         run: |
