@@ -19,7 +19,9 @@ jobs:
           curl -fsSL -o godot.zip "$BASE/Godot_v${VER}-stable_macos.universal.zip"
           curl -fsSL -o templates.tpz "$BASE/Godot_v${VER}-stable_export_templates.tpz"
           unzip -q godot.zip -d godot_app
-          GODOT="$(pwd)/godot_app/Godot_v${VER}-stable_macos.universal/Godot.app/Contents/MacOS/Godot"
+          GODOT="$(find godot_app -type f -path '*/Godot.app/Contents/MacOS/Godot' | head -1)"
+          if [ -z "$GODOT" ]; then echo "::error::Godot binary not found"; find godot_app -maxdepth 4 | head -40; exit 1; fi
+          GODOT="$(cd "$(dirname "$GODOT")" && pwd)/$(basename "$GODOT")"
           chmod +x "$GODOT"
           echo "$GODOT" > "$GITHUB_WORKSPACE/.godot_path"
           TD="$HOME/Library/Application Support/Godot/export_templates/${VER}.stable"
