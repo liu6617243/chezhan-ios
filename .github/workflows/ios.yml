@@ -40,9 +40,10 @@ jobs:
           test -d build/ios_xcode/chezhan.xcodeproj || { echo "::error::Xcode project not found after export"; exit 1; }
           echo "Xcode project exported OK"
 
-      # 诊断版：+load category patch shouldAutorotate=YES，并在启动后弹诊断框显示方向状态。
-      # 必须用 >> 追加，保留 dummy.cpp 里 Godot 生成的插件初始化函数定义。
-      - name: Patch iOS orientation with diagnostics (DIAG-V1)
+      # FIX-V2: +load patch shouldAutorotate=YES；swizzle propagateUIPreferencesToRootViewController，
+      # 在 Godot 每次方向切换后主动补发 requestGeometryUpdateWithPreferences；
+      # 弹窗显示 MASK/CALLS/ERR 用于验证旋转链路。必须用 >> 追加保留 Godot 插件符号。
+      - name: Patch iOS orientation with FIX-V2
         run: |
           set -euo pipefail
           cd build/ios_xcode
@@ -70,6 +71,40 @@ jobs:
 
           static BOOL godot_force_autorotate(id self, SEL _cmd) { return YES; }
 
+          static NSInteger gFixCalls = 0;
+          static UIInterfaceOrientationMask gFixMask = 0;
+          static NSString *gFixErr = @"NONE";
+
+          static void godot_fix_refresh(UIViewController *vc) {
+              UIWindow *win = vc.view.window;
+              if (!win) return;
+              UIViewController *root = win.rootViewController ?: vc;
+              if (root != vc) {
+                  SEL sels[] = { @selector(shouldAutorotate), @selector(supportedInterfaceOrientations) };
+                  for (SEL sel : sels) {
+                      Method m = class_getInstanceMethod([GDTViewController class], sel);
+                      if (!m) continue;
+                      if (!class_addMethod([root class], sel, method_getImplementation(m), method_getTypeEncoding(m))) {
+                          method_setImplementation(class_getInstanceMethod([root class], sel), method_getImplementation(m));
+                      }
+                  }
+              }
+              if (@available(iOS 16.0, *)) {
+                  UIWindowScene *scene = win.windowScene;
+                  if (!scene) return;
+                  UIInterfaceOrientationMask mask = [root supportedInterfaceOrientations];
+                  gFixMask = mask;
+                  gFixCalls++;
+                  UIWindowSceneGeometryPreferencesIOS *prefs = [[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:mask];
+                  [scene requestGeometryUpdateWithPreferences:prefs errorHandler:^(NSError *error) {
+                      gFixErr = error ? error.localizedDescription : @"OK";
+                  }];
+              } else {
+                  gFixCalls++;
+                  [UIViewController attemptRotationToDeviceOrientation];
+              }
+          }
+
           @interface GDTViewController (OrientationFix)
           @end
           @implementation GDTViewController (OrientationFix)
@@ -77,28 +112,47 @@ jobs:
               Class cls = [GDTViewController class];
               if (!cls) return;
               class_replaceMethod(cls, @selector(shouldAutorotate), (IMP)godot_force_autorotate, "c@:");
-              Method m = class_getInstanceMethod(cls, @selector(viewDidAppear:));
-              IMP origIMP = method_getImplementation(m);
-              IMP diagIMP = imp_implementationWithBlock(^(id self, BOOL animated) {
-                  ((void (*)(id, SEL, BOOL))origIMP)(self, @selector(viewDidAppear:), animated);
-                  static dispatch_once_t onceToken;
-                  dispatch_once(&onceToken, ^{
-                      dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-                          UIViewController *vc = (UIViewController *)self;
-                          UIWindow *win = vc.view.window;
-                          UIViewController *root = win.rootViewController;
-                          NSString *msg = [NSString stringWithFormat:@"PATCH=DIAG-V1\nWIN=%@\nROOT=%@\nSCENE=%@\nAUTO=%@", win ? @"YES" : @"NO", NSStringFromClass([root class]), win.windowScene ? @"YES" : @"NO", [vc shouldAutorotate] ? @"YES" : @"NO"];
-                          UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Orientation Diag" message:msg preferredStyle:UIAlertControllerStyleAlert];
-                          [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
-                          [root presentViewController:alert animated:YES completion:nil];
+
+              SEL psel = @selector(propagateUIPreferencesToRootViewController);
+              Method pm = class_getInstanceMethod(cls, psel);
+              if (pm) {
+                  IMP porig = method_getImplementation(pm);
+                  IMP pswiz = imp_implementationWithBlock(^(id self) {
+                      ((void (*)(id, SEL))porig)(self, psel);
+                      dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.05 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                          godot_fix_refresh((UIViewController *)self);
                       });
                   });
-              });
-              class_replaceMethod(cls, @selector(viewDidAppear:), diagIMP, method_getTypeEncoding(m));
+                  class_replaceMethod(cls, psel, pswiz, method_getTypeEncoding(pm));
+              }
+
+              Method m = class_getInstanceMethod(cls, @selector(viewDidAppear:));
+              if (m) {
+                  IMP origIMP = method_getImplementation(m);
+                  IMP diagIMP = imp_implementationWithBlock(^(id self, BOOL animated) {
+                      ((void (*)(id, SEL, BOOL))origIMP)(self, @selector(viewDidAppear:), animated);
+                      dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                          godot_fix_refresh((UIViewController *)self);
+                      });
+                      static dispatch_once_t onceToken;
+                      dispatch_once(&onceToken, ^{
+                          dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                              UIViewController *vc = (UIViewController *)self;
+                              UIWindow *win = vc.view.window;
+                              UIViewController *root = win.rootViewController;
+                              NSString *msg = [NSString stringWithFormat:@"PATCH=FIX-V2\nWIN=%@\nROOT=%@\nSCENE=%@\nAUTO=%@\nMASK=%lu\nCALLS=%ld\nERR=%@", win ? @"YES" : @"NO", NSStringFromClass([root class]), win.windowScene ? @"YES" : @"NO", [vc shouldAutorotate] ? @"YES" : @"NO", (unsigned long)gFixMask, (long)gFixCalls, gFixErr];
+                              UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Orientation Diag" message:msg preferredStyle:UIAlertControllerStyleAlert];
+                              [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+                              [root presentViewController:alert animated:YES completion:nil];
+                          });
+                      });
+                  });
+                  class_replaceMethod(cls, @selector(viewDidAppear:), diagIMP, method_getTypeEncoding(m));
+              }
           }
           @end
           OBJC_PATCH
-          echo "DIAG-V1 patch installed"
+          echo "FIX-V2 patch installed"
 
       - name: Build unsigned IPA with xcodebuild
         run: |
