@@ -64,7 +64,8 @@ jobs:
           #import <objc/runtime.h>
           #import <UIKit/UIKit.h>
 
-          @class GDTViewController;
+          @interface GDTViewController : UIViewController
+          @end
 
           static BOOL godot_force_autorotate(id self, SEL _cmd) {
               return YES;
